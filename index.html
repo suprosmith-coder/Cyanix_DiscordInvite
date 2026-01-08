@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invite Cyanix AI - Your Intelligent Discord Assistant</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --cyan-neon: #00f3ff;
+            --cyan-dark: #00a8b5;
+            --cyan-bright: #6bffff;
+            --purple-deep: #1a0633;
+            --purple-dark: #0d0221;
+            --purple-light: #2d1b69;
+            --neon-glow: 0 0 10px var(--cyan-neon), 0 0 20px var(--cyan-neon);
+            --text-glow: 0 0 8px rgba(107, 255, 255, 0.7);
+            --card-bg: rgba(13, 2, 33, 0.9);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Roboto', 'Arial', sans-serif;
+            background: var(--purple-dark);
+            color: #f0f0f0;
+            line-height: 1.6;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Star Background */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 5s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; }
+            50% { opacity: 1; }
+        }
+
+        /* Scanline Effect */
+        .scanline {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--cyan-neon), transparent);
+            opacity: 0.3;
+            animation: scan 4s linear infinite;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        @keyframes scan {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(100vh); }
+        }
+
+        /* Navigation */
+        .navbar {
+            background: rgba(13, 2, 33, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--cyan-dark);
+            box-shadow: 0 0 20px rgba(0, 243, 255, 0.3);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            font-size: 32px;
+            color: var(--cyan-neon);
+            text-shadow: var(--neon-glow);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .logo-text {
+            font-size: 28px;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--cyan-neon), var(--cyan-bright));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-link {
+            padding: 10px 20px;
+            color: var(--cyan-bright);
+            text-decoration: none;
+            border-radius: 10px;
+            transition: all 0.3s;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-link:hover {
+            background: rgba(0, 168, 181, 0.2);
+            color: var(--cyan-neon);
+            text-shadow: 0 0 10px var(--cyan-neon);
+        }
+
+        .nav-link.active {
+            background: linear-gradient(135deg, var(--cyan-dark), var(--cyan-bright));
+            color: var(--purple-dark);
+            box-shadow: var(--neon-glow);
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 60px 0 40px;
+        }
+
+        .hero-icon {
+            font-size: 80px;
+            color: var(--cyan-neon);
+            margin-bottom: 30px;
+            text-shadow: var(--neon-glow);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            background: linear-gradient(135deg, var(--cyan-neon), var(--cyan-bright));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 15px;
+            text-shadow: var(--text-glow);
+        }
+
+        .hero-subtitle {
+            font-size: 20px;
+            color: var(--cyan-bright);
+            opacity: 0.9;
+            margin-bottom: 40px;
+        }
+
+        /* Invite Box */
+        .invite-box {
+            background: var(--card-bg);
+            border: 2px solid var(--cyan-dark);
+            border-radius: 20px;
+            padding: 50px;
+            margin: 40px auto;
+            max-width: 800px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 0 30px rgba(0, 243, 255, 0.2);
+            transition: all 0.3s;
+        }
+
+        .invite-box:hover {
+            border-color: var(--cyan-neon);
+            box-shadow: var(--neon-glow);
+            transform: translateY(-5px);
+        }
+
+        .invite-icon {
+            font-size: 60px;
+            color: var(--cyan-neon);
+            margin-bottom: 25px;
+            text-shadow: 0 0 20px var(--cyan-neon);
+        }
+
+        .invite-box h2 {
+            font-size: 36px;
+            color: var(--cyan-neon);
+            margin-bottom: 15px;
+        }
+
+        .invite-box p {
+            color: var(--cyan-bright);
+            margin-bottom: 30px;
+            font-size: 18px;
+        }
+
+        /* Invite Button */
+        .invite-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            padding: 20px 40px;
+            background: linear-gradient(135deg, var(--cyan-dark), var(--cyan-bright));
+            color: var(--purple-dark);
+            text-decoration: none;
+            border-radius: 15px;
+            font-weight: 700;
+            font-size: 22px;
+            border: 3px solid var(--cyan-neon);
+            transition: all 0.3s;
+            margin: 20px 0;
+            box-shadow: var(--neon-glow);
+        }
+
+        .invite-btn:hover {
+            background: linear-gradient(135deg, var(--cyan-bright), var(--cyan-neon));
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 0 30px var(--cyan-neon), 0 0 60px var(--cyan-neon);
+        }
+
+        .invite-btn i {
+            font-size: 28px;
+        }
+
+        .invite-stats {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .stat {
+            background: rgba(0, 168, 181, 0.1);
+            padding: 20px 30px;
+            border-radius: 15px;
+            border: 1px solid var(--cyan-dark);
+            min-width: 150px;
+        }
+
+        .stat-number {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--cyan-neon);
+            margin-bottom: 5px;
+            text-shadow: 0 0 10px var(--cyan-neon);
+        }
+
+        .stat-label {
+            color: var(--cyan-bright);
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Features Section */
+        .features-section {
+            margin: 60px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 36px;
+            color: var(--cyan-neon);
+            margin-bottom: 50px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: var(--card-bg);
+            border: 2px solid var(--cyan-dark);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s;
+            backdrop-filter: blur(10px);
+        }
+
+        .feature-card:hover {
+            border-color: var(--cyan-neon);
+            transform: translateY(-10px);
+            box-shadow: var(--neon-glow);
+        }
+
+        .feature-icon {
+            font-size: 50px;
+            color: var(--cyan-neon);
+            margin-bottom: 20px;
+            text-shadow: 0 0 20px var(--cyan-neon);
+        }
+
+        .feature-card h3 {
+            font-size: 24px;
+            color: var(--cyan-neon);
+            margin-bottom: 15px;
+        }
+
+        .feature-card p {
+            color: var(--cyan-bright);
+            font-size: 16px;
+        }
+
+        /* Steps Section */
+        .steps-section {
+            background: rgba(13, 2, 33, 0.7);
+            border-radius: 20px;
+            padding: 50px;
+            margin: 60px 0;
+            border: 1px solid var(--cyan-dark);
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .step {
+            text-align: center;
+            position: relative;
+        }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--cyan-dark), var(--cyan-bright));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--purple-dark);
+            margin: 0 auto 20px;
+            border: 3px solid var(--cyan-neon);
+            box-shadow: var(--neon-glow);
+        }
+
+        .step h3 {
+            color: var(--cyan-neon);
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+
+        .step p {
+            color: var(--cyan-bright);
+        }
+
+        /* Permissions */
+        .permissions-box {
+            background: rgba(0, 168, 181, 0.1);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 40px 0;
+            border: 1px solid var(--cyan-dark);
+        }
+
+        .permissions-box h3 {
+            color: var(--cyan-neon);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .permissions-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .permission-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 15px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+        }
+
+        .permission-item i {
+            color: #4caf50;
+            font-size: 18px;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 50px 20px;
+            border-top: 1px solid var(--cyan-dark);
+            margin-top: 60px;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--cyan-bright);
+            text-decoration: none;
+            font-size: 16px;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--cyan-neon);
+            text-shadow: 0 0 10px var(--cyan-neon);
+        }
+
+        .copyright {
+            color: var(--cyan-dark);
+            font-size: 14px;
+            margin-top: 20px;
+        }
+
+        .github-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid var(--cyan-dark);
+            border-radius: 10px;
+            padding: 12px 25px;
+            color: var(--cyan-bright);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s;
+            margin-top: 20px;
+        }
+
+        .github-btn:hover {
+            background: rgba(0, 168, 181, 0.2);
+            border-color: var(--cyan-neon);
+            transform: translateY(-2px);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 15px 20px;
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .hero h1 {
+                font-size: 36px;
+            }
+            
+            .hero-subtitle {
+                font-size: 18px;
+            }
+            
+            .invite-box {
+                padding: 30px 20px;
+            }
+            
+            .invite-btn {
+                padding: 15px 30px;
+                font-size: 18px;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .steps-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .permissions-list {
+                grid-template-columns: 1fr;
+            }
+            
+            .container {
+                padding: 20px;
+            }
+        }
+
+        /* Copy Link Section */
+        .copy-link {
+            display: flex;
+            gap: 10px;
+            margin: 30px auto;
+            max-width: 600px;
+        }
+
+        .link-input {
+            flex: 1;
+            padding: 15px 20px;
+            background: rgba(0, 168, 181, 0.1);
+            border: 2px solid var(--cyan-dark);
+            border-radius: 10px;
+            color: var(--cyan-bright);
+            font-family: monospace;
+            font-size: 14px;
+        }
+
+        .copy-btn {
+            padding: 15px 25px;
+            background: linear-gradient(135deg, var(--cyan-dark), var(--cyan-bright));
+            border: 2px solid var(--cyan-neon);
+            color: var(--purple-dark);
+            border-radius: 10px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .copy-btn:hover {
+            background: linear-gradient(135deg, var(--cyan-bright), var(--cyan-neon));
+            transform: translateY(-2px);
+            box-shadow: 0 0 15px var(--cyan-neon);
+        }
+
+        .success-message {
+            color: #4caf50;
+            margin-top: 10px;
+            text-align: center;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Star Background -->
+    <div class="stars" id="stars"></div>
+    
+    <!-- Scanline Effect -->
+    <div class="scanline"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <a href="index.html" class="logo">
+            <div class="logo-icon">🤖</div>
+            <div class="logo-text">Cyanix AI</div>
+        </a>
+        
+        <div class="nav-links">
+            <a href="index.html" class="nav-link">
+                <i class="fas fa-home"></i> Home
+            </a>
+            <a href="tos.html" class="nav-link">
+                <i class="fas fa-file-contract"></i> Terms
+            </a>
+            <a href="privacy.html" class="nav-link">
+                <i class="fas fa-shield-alt"></i> Privacy
+            </a>
+            <a href="invite.html" class="nav-link active">
+                <i class="fas fa-robot"></i> Invite Bot
+            </a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-icon">🚀</div>
+            <h1>Invite Cyanix AI to Your Server</h1>
+            <p class="hero-subtitle">Bring intelligent AI conversations to your Discord community</p>
+        </section>
+
+        <!-- Invite Box -->
+        <section class="invite-box">
+            <div class="invite-icon">🤖</div>
+            <h2>Ready to Transform Your Discord?</h2>
+            <p>Cyanix AI is a privacy-focused, intelligent assistant that brings powerful AI capabilities to your Discord server. Add it now to start having natural conversations, getting help with coding, brainstorming ideas, and much more!</p>
+            
+            <!-- Your Actual Invite Link -->
+            <a href="https://discord.com/oauth2/authorize?client_id=1458752767156813970&permissions=414464724032&scope=bot%20applications.commands" 
+               target="_blank" 
+               class="invite-btn">
+                <i class="fab fa-discord"></i>
+                <span>Add to Discord</span>
+            </a>
+            
+            <p style="color: var(--cyan-neon); font-weight: 600; margin-top: 10px;">
+                ⚡ 100% Free • No Registration Required • Privacy-Focused
+            </p>
+        </section>
+
+        <!-- Copy Link Section -->
+        <div class="copy-link">
+            <input type="text" id="inviteLink" 
+                   value="https://discord.com/oauth2/authorize?client_id=1458752767156813970&permissions=414464724032&scope=bot%20applications.commands" 
+                   readonly class="link-input">
+            <button class="copy-btn" onclick="copyInviteLink()">
+                <i class="fas fa-copy"></i> Copy Link
+            </button>
+        </div>
+        <div id="copySuccess" class="success-message">
+            ✅ Invite link copied to clipboard!
+        </div>
+
+        <!-- Stats -->
+        <div class="invite-stats">
+            <div class="stat">
+                <div class="stat-number">24/7</div>
+                <div class="stat-label">Online</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">100%</div>
+                <div class="stat-label">Free</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">0</div>
+                <div class="stat-label">Data Stored</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">🚀</div>
+                <div class="stat-label">Fast</div>
+            </div>
+        </div>
+
+        <!-- Features Section -->
+        <section class="features-section">
+            <h2 class="section-title">Why Choose Cyanix AI?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">💬</div>
+                    <h3>Natural Conversations</h3>
+                    <p>Chat naturally with AI using mentions. The bot understands context and remembers conversations.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <h3>Privacy-Focused</h3>
+                    <p>We don't store any messages or user data. Everything is processed in real-time and discarded.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Lightning Fast</h3>
+                    <p>Powered by Groq's fastest AI models. Get responses in milliseconds, not seconds.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">🎯</div>
+                    <h3>Multiple AI Modes</h3>
+                    <p>Switch between Nix (fast), Cyanix (balanced), and Nova (detailed) modes for different needs.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Installation Steps -->
+        <section class="steps-section">
+            <h2 class="section-title">How to Add Cyanix AI</h2>
+            <div class="steps-grid">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Click "Add to Discord"</h3>
+                    <p>Use the button above to open Discord's authorization page</p>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Select Your Server</h3>
+                    <p>Choose which Discord server you want to add the bot to</p>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Authorize Permissions</h3>
+                    <p>Review and approve the required permissions</p>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>Start Chatting!</h3>
+                    <p>Use @CyanixAI in any channel to start conversations</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Permissions -->
+        <div class="permissions-box">
+            <h3>Required Permissions</h3>
+            <p style="text-align: center; margin-bottom: 20px; color: var(--cyan-bright);">
+                Cyanix AI only asks for the permissions it needs to function:
+            </p>
+            <div class="permissions-list">
+                <div class="permission-item">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Send Messages</span>
+                </div>
+                <div class="permission-item">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Read Messages</span>
+                </div>
+                <div class="permission-item">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Embed Links</span>
+                </div>
+                <div class="permission-item">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Use Slash Commands</span>
+                </div>
+                <div class="permission-item">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Read Message History</span>
+                </div>
+                <div class="permission-item">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Add Reactions</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Usage Examples -->
+        <section class="features-section">
+            <h2 class="section-title">Start Using Cyanix AI</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">@</div>
+                    <h3>Mention the Bot</h3>
+                    <p>Simply type <code style="color: var(--cyan-neon);">@CyanixAI Hello!</code> to start a conversation</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">💻</div>
+                    <h3>Get Code Help</h3>
+                    <p>Ask for programming help: <code style="color: var(--cyan-neon);">@CyanixAI How do I make a Discord bot?</code></p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">🤔</div>
+                    <h3>Brainstorm Ideas</h3>
+                    <p>Need creative input? Just ask: <code style="color: var(--cyan-neon);">@CyanixAI Give me startup ideas</code></p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">⚙️</div>
+                    <h3>Change AI Mode</h3>
+                    <p>Switch modes: <code style="color: var(--cyan-neon);">!cyanix mode nova</code> for detailed responses</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <div style="text-align: center; margin: 60px 0;">
+            <h2 style="color: var(--cyan-neon); margin-bottom: 20px; font-size: 32px;">Ready to Get Started?</h2>
+            <p style="color: var(--cyan-bright); margin-bottom: 30px; font-size: 18px;">
+                Join thousands of Discord servers already using Cyanix AI
+            </p>
+            <a href="https://discord.com/oauth2/authorize?client_id=1458752767156813970&permissions=414464724032&scope=bot%20applications.commands" 
+               target="_blank" 
+               class="invite-btn">
+                <i class="fab fa-discord"></i>
+                <span>Add Cyanix AI Now</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="tos.html">Terms of Service</a>
+            <a href="privacy.html">Privacy Policy</a>
+            <a href="invite.html">Invite Bot</a>
+            <a href="https://github.com/yourusername/cyanix-ai" target="_blank">GitHub</a>
+            <a href="https://discord.com/developers/docs/legal" target="_blank">Discord TOS</a>
+        </div>
+        
+        <a href="https://github.com/yourusername/cyanix-ai" class="github-btn" target="_blank">
+            <i class="fab fa-github"></i> View Source Code on GitHub
+        </a>
+        
+        <div class="copyright">
+            &copy; <span id="currentYear"></span> Cyanix AI. All rights reserved.<br>
+            Discord is a trademark of Discord Inc. This bot is not affiliated with Discord Inc.<br>
+            AI services provided by Groq and Anthropic.
+        </div>
+    </footer>
+
+    <script>
+        // Create starry background
+        function createStars() {
+            const starsContainer = document.getElementById('stars');
+            const starCount = 200;
+            
+            for (let i = 0; i < starCount; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                
+                const size = Math.random() * 3 + 1;
+                star.style.width = `${size}px`;
+                star.style.height = `${size}px`;
+                
+                star.style.left = `${Math.random() * 100}%`;
+                star.style.top = `${Math.random() * 100}%`;
+                
+                star.style.animationDelay = `${Math.random() * 5}s`;
+                star.style.animationDuration = `${Math.random() * 3 + 2}s`;
+                
+                starsContainer.appendChild(star);
+            }
+        }
+        
+        // Copy invite link to clipboard
+        function copyInviteLink() {
+            const linkInput = document.getElementById('inviteLink');
+            const successMessage = document.getElementById('copySuccess');
+            
+            linkInput.select();
+            linkInput.setSelectionRange(0, 99999); // For mobile
+            
+            navigator.clipboard.writeText(linkInput.value).then(() => {
+                successMessage.style.display = 'block';
+                setTimeout(() => {
+                    successMessage.style.display = 'none';
+                }, 3000);
+            });
+        }
+        
+        // Set current year in copyright
+        document.addEventListener('DOMContentLoaded', function() {
+            createStars();
+            document.getElementById('currentYear').textContent = new Date().getFullYear();
+            
+            // Auto-select invite link on click
+            document.getElementById('inviteLink').addEventListener('click', function() {
+                this.select();
+            });
+        });
+        
+        // Discord invite button click tracking
+        document.querySelectorAll('.invite-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                // You can add analytics here
+                console.log('Invite button clicked!');
+            });
+        });
+    </script>
+</body>
+</html>
